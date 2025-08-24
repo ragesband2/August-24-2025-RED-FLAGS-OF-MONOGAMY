@@ -1,0 +1,186 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flags of Monogamy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flags {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .flag {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .flag::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .flag:hover::after {
+            opacity: 1;
+            top: calc(100% + 5px);
+        }
+        
+        .summary {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .summary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 600px) {
+            .flags {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .flag {
+                height: 60px;
+                width: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚩 RED FLAGS OF MONOGAMY 🚩</h1>
+        
+        <div class="flags">
+            <div class="flag" data-text="Loss of personal freedom" onclick="speak('Loss of personal freedom')">🗂️</div>
+            <div class="flag" data-text="Emotional dependency" onclick="speak('Emotional dependency')">😢</div>
+            <div class="flag" data-text="Unrealistic expectations" onclick="speak('Unrealistic expectations')">🎭</div>
+            <div class="flag" data-text="Lack of individual growth" onclick="speak('Lack of individual growth')">⛔</div>
+            <div class="flag" data-text="Jealousy and possessiveness" onclick="speak('Jealousy and possessiveness')">🔒</div>
+            <div class="flag" data-text="Sexual exclusivity pressure" onclick="speak('Sexual exclusivity pressure')">🚫</div>
+            <div class="flag" data-text="Financial entanglement risks" onclick="speak('Financial entanglement risks')">💰</div>
+            <div class="flag" data-text="Social isolation from others" onclick="speak('Social isolation from others')">🚷</div>
+            <div class="flag" data-text="Future planning constraints" onclick="speak('Future planning constraints')">📅</div>
+            <div class="flag" data-text="Identity loss in partnership" onclick="speak('Identity loss in partnership')">🔄</div>
+        </div>
+        
+        <div class="summary" onclick="speakSummary()">
+            ⚠️ After experiencing heartbreak and seeing former partners move on with new relationships, many realize monogamy often comes with hidden costs. The pressure to conform, loss of autonomy, and potential for replacement can feel more like a prison than a partnership. True connection shouldn't require sacrificing your authentic self or fearing being replaced when things end.
+        </div>
+    </div>
+    <script>
+        function speak(text) {
+            // Check if speech synthesis is supported
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Configure voice settings
+                utterance.rate = 0.9;      // Slower rate for better understanding
+                utterance.pitch = 1.0;     // Normal pitch
+                utterance.volume = 1.0;    // Full volume
+                
+                // Try to set a female voice (common for AI assistants)
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.toLowerCase().includes('samantha') ||
+                    voice.lang === 'en-US'
+                );
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support text-to-speech!");
+            }
+        }
+        
+        function speakSummary() {
+            speak("After experiencing heartbreak and seeing former partners move on with new relationships, many realize monogamy often comes with hidden costs. The pressure to conform, loss of autonomy, and potential for replacement can feel more like a prison than a partnership. True connection shouldn't require sacrificing your authentic self or fearing being replaced when things end.");
+        }
+        
+        // Load voices after page loads
+        window.addEventListener('load', () => {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.onvoiceschanged = () => {
+                    // Voices loaded successfully
+                };
+            }
+        });
+    </script>
+</body>
+</html>
